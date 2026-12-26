@@ -1,7 +1,7 @@
 const state = { step: 0, symptoms: [], query: "", days: null, cause: null, flags: [], risk: false };
 let lang = 0;
 const $ = s => document.querySelector(s);
-const tr = k => T[k][lang];
+const tr = k => (T[k] ? T[k][lang] : "");
 
 function el(tag, attrs = {}, ...kids) {
   const node = document.createElement(tag);
@@ -143,7 +143,7 @@ function setLanguage(code) {
   lang = Math.max(0, LANGS.findIndex(l => l[0] === code));
   document.documentElement.lang = LANGS[lang][0];
   $("#lang").value = LANGS[lang][0];
-  document.querySelectorAll("[data-t]").forEach(n => (n.textContent = tr(n.dataset.t)));
+  document.querySelectorAll("[data-t]").forEach(n => (n.textContent = tr(n.dataset.t) || n.textContent));
   try { localStorage.setItem("vitalyn-lang", code); } catch {}
   render();
 }
