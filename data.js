@@ -1,22 +1,35 @@
 // label: [en, hi, mr, es]   words: extra search terms in any language or romanised
 const SYMPTOMS = {
  headache:{label:["Headache","सिर दर्द","डोकेदुखी","Dolor de cabeza"],words:["head pain","head ache","migraine","sir dard","sar dard","dokedukhi","doke dukhi","सिरदर्द","डोके दुखणे","cefalea","me duele la cabeza"]},
- fever:{label:["Fever","बुखार","ताप","Fiebre"],words:["temperature","bukhar","bukhaar","taap","calentura"]},
+ fever:{label:["Fever","बुखार","ताप","Fiebre"],words:["feverish", "feeling hot", "high temperature","temperature","bukhar","bukhaar","taap","calentura"]},
  cough:{label:["Cough","खाँसी","खोकला","Tos"],words:["coughing","khansi","khasi","khokla","खांसी"]},
  sorethroat:{label:["Sore throat","गले में खराश","घसा दुखणे","Dolor de garganta"],words:["throat pain","gala kharab","gale me dard","ghasa","गला दर्द"]},
- runnynose:{label:["Runny or blocked nose","बहती या बंद नाक","नाक वाहणे किंवा बंद","Nariz tapada o que gotea"],words:["running nose","stuffy nose","cold","sardi","zukam","jukam","सर्दी","जुकाम","mocos","resfriado"]},
+ runnynose:{label:["Runny or blocked nose","बहती या बंद नाक","नाक वाहणे किंवा बंद","Nariz tapada o que gotea"],words:["nose running", "nose blocked", "blocked nose", "runny nose","running nose","stuffy nose","cold","sardi","zukam","jukam","सर्दी","जुकाम","mocos","resfriado"]},
  sneezing:{label:["Sneezing","छींकें","शिंका","Estornudos"],words:["sneeze","chheenk","shinka","छींक"]},
- itchyeyes:{label:["Itchy or watery eyes","आँखों में खुजली या पानी","डोळे खाजणे किंवा पाणी येणे","Ojos llorosos o con picor"],words:["eye itching","watery eyes","aankh","ojos"]},
+ itchyeyes:{label:["Itchy or watery eyes","आँखों में खुजली या पानी","डोळे खाजणे किंवा पाणी येणे","Ojos llorosos o con picor"],words:["itchy eyes", "eyes itching", "eyes watering","eye itching","watery eyes","aankh","ojos"]},
  bodyache:{label:["Body ache","बदन दर्द","अंगदुखी","Dolor del cuerpo"],words:["body pain","muscle pain","badan dard","angdukhi"]},
- tired:{label:["Tiredness","थकान","थकवा","Cansancio"],words:["fatigue","weakness","thakan","thakwa","कमज़ोरी","अशक्तपणा","fatiga"]},
+ tired:{label:["Tiredness","थकान","थकवा","Cansancio"],words:["weak", "tired", "exhausted", "no energy", "thaka","fatigue","weakness","thakan","thakwa","कमज़ोरी","अशक्तपणा","fatiga"]},
  legpain:{label:["Leg pain","पैर में दर्द","पाय दुखणे","Dolor de pierna"],words:["leg ache","calf pain","cramp","pair dard","pair me dard","paay dukhi","पैर दर्द","पायदुखी","me duele la pierna"]},
  backpain:{label:["Back or neck ache","पीठ या गर्दन में दर्द","पाठ किंवा मान दुखणे","Dolor de espalda o cuello"],words:["back pain","neck pain","kamar dard","peeth dard","कमर दर्द","कंबरदुखी","पाठदुखी"]},
- nausea:{label:["Nausea or vomiting","जी मिचलाना या उल्टी","मळमळ किंवा उलटी","Náuseas o vómito"],words:["vomit","vomiting","ulti","मतली"]},
+ nausea:{label:["Nausea or vomiting","जी मिचलाना या उल्टी","मळमळ किंवा उलटी","Náuseas o vómito"],words:["throwing up", "throw up", "puke", "puking", "feel sick", "nauseous", "ulti aa rahi","vomit","vomiting","ulti","मतली"]},
  stomachpain:{label:["Stomach pain","पेट दर्द","पोटदुखी","Dolor de estómago"],words:["tummy ache","abdominal pain","pet dard","potdukhi","पोट दुखणे","barriga"]},
- heartburn:{label:["Acidity or burning","एसिडिटी या जलन","आम्लपित्त किंवा जळजळ","Acidez o ardor"],words:["acidity","heartburn","gas","jalan","jaljal","अपच"]},
- diarrhoea:{label:["Loose motions","दस्त","जुलाब","Diarrea"],words:["diarrhea","diarrhoea","loose motion","dast","julab"]},
- dizzy:{label:["Dizziness","चक्कर","चक्कर येणे","Mareo"],words:["dizzy","giddiness","chakkar","lightheaded"]},
+ heartburn:{label:["Acidity or burning","एसिडिटी या जलन","आम्लपित्त किंवा जळजळ","Acidez o ardor"],words:["burning stomach", "indigestion", "burning chest","acidity","heartburn","gas","jalan","jaljal","अपच"]},
+ diarrhoea:{label:["Loose motions","दस्त","जुलाब","Diarrea"],words:["loose stool", "loose stools", "watery stool","diarrhea","diarrhoea","loose motion","dast","julab"]},
+ dizzy:{label:["Dizziness","चक्कर","चक्कर येणे","Mareo"],words:["head spinning", "spinning", "vertigo", "chakkar aa","dizzy","giddiness","chakkar","lightheaded"]},
  thirst:{label:["Thirst or dry mouth","प्यास या सूखा मुँह","तहान किंवा तोंड कोरडे","Sed o boca seca"],words:["thirsty","dry mouth","pyaas","tahan"]}
+};
+
+// Everyday sentences: a body part plus a pain word, e.g. "my head is hurting".
+// A trailing * matches any ending (used for Hindi and Marathi word forms).
+const PAIN_WORDS = ["pain","pains","paining","painful","hurt","hurts","hurting","ache","aches","aching","sore","dard","dukh*","दर्द","दुख*","duele","duelen","dolor"];
+const BODY_PARTS = {
+ headache:["head","sir","sar","सिर","सर","डोक*","cabeza"],
+ legpain:["leg","legs","knee","knees","calf","thigh","ankle","foot","feet","pair","paer","paay","पैर*","पाय*","घुटन*","गुडघ*","pierna","piernas","rodilla","pie","pies"],
+ stomachpain:["stomach","tummy","belly","abdomen","pet","पेट","पोट*","estomago","barriga"],
+ backpain:["back","neck","shoulder","shoulders","kamar","peeth","gardan","कमर","पीठ","गर्दन","पाठ*","कंबर*","मान","espalda","cuello"],
+ sorethroat:["throat","gala","gale","गला","गले","घसा","घश*","garganta"],
+ bodyache:["body","badan","बदन","शरीर*","अंग","cuerpo"],
+ r_chest:["chest","seena","seene","सीने","छात*","pecho"]
 };
 
 // Warning signs picked up from typed text. They trigger the emergency notice.

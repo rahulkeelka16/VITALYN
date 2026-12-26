@@ -24,6 +24,8 @@ const Engine = (() => {
         if (q === w) best = 1;
         else if (q.length >= 3 && w.startsWith(q)) best = Math.max(best, 0.7);
         else if (w.length >= 5 && near(q, w)) best = Math.max(best, 0.8);
+        // Long words may have two slips, e.g. "headake".
+        else if (w.length >= 8 && q.length >= 6 && q.slice(0, 4) === w.slice(0, 4) && Math.abs(q.length - w.length) <= 1) best = Math.max(best, 0.6);
       }
       if (!best) return 0; // every word of the phrase must be present
       total += best;
@@ -32,11 +34,21 @@ const Engine = (() => {
     return total / words.length + words.length * 0.1;
   }
 
+  // One word against a list entry; "dukh*" also matches "dukhat", "dukhtay".
+  const is = (word, entry) => {
+    const n = norm(entry);
+    return n.endsWith("*") ? word.startsWith(n.slice(0, -1)) : word === n;
+  };
+  const has = (words, list) => words.some(w => list.some(entry => is(w, entry)));
+  // Body parts mentioned together with a pain word.
+  const painIn = words => has(words, PAIN_WORDS) ? Object.keys(BODY_PARTS).filter(k => has(words, BODY_PARTS[k])) : [];
+
   function search(text) {
     const q = tokens(text);
     if (!q.length) return [];
+    const parts = painIn(q);
     return Object.entries(SYMPTOMS)
-      .map(([id, s]) => ({ id, score: Math.max(...[...s.label, ...s.words].map(p => phraseScore(q, p))) }))
+      .map(([id, s]) => ({ id, score: Math.max(parts.includes(id) ? 1.5 : 0, ...[...s.label, ...s.words].map(p => phraseScore(q, p))) }))
       .filter(r => r.score > 0)
       .sort((a, b) => b.score - a.score)
       .map(r => r.id);
@@ -44,7 +56,8 @@ const Engine = (() => {
 
   // Exact phrase check for safety notices. Over-warning is acceptable here.
   const contains = (text, phrase) => norm(text).includes(norm(phrase));
-  const redFlags = text => Object.keys(RED_WORDS).filter(k => RED_WORDS[k].some(p => contains(text, p)));
+  const redFlags = text => Object.keys(RED_WORDS).filter(k =>
+    RED_WORDS[k].some(p => contains(text, p)) || (k === "r_chest" && painIn(tokens(text)).includes(k)));
   const crisis = text => CRISIS_WORDS.some(p => contains(text, p));
 
   function rank({ symptoms, days, cause }) {
