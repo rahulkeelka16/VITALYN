@@ -1,0 +1,154 @@
+const state = { step: 0, symptoms: [], query: "", days: null, cause: null, flags: [], risk: false };
+let lang = 0;
+const $ = s => document.querySelector(s);
+const tr = k => T[k][lang];
+
+function el(tag, attrs = {}, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
+  }
+  node.append(...kids.filter(Boolean));
+  return node;
+}
+
+function chip(label, on, onclick, id) {
+  return el("button", { type: "button", class: "chip", "aria-pressed": String(on), onclick, id }, label);
+}
+
+function toggle(list, value) {
+  const i = list.indexOf(value);
+  i < 0 ? list.push(value) : list.splice(i, 1);
+}
+
+// Re-render and keep keyboard focus on the control that was used.
+function refresh() {
+  const id = document.activeElement && document.activeElement.id;
+  render();
+  if (id && document.getElementById(id)) document.getElementById(id).focus({ preventScroll: true });
+}
+
+function go(step) {
+  state.step = step;
+  render();
+  $("#wizard h2").focus({ preventScroll: true });
+  $("#check").scrollIntoView();
+}
+
+const notice = (kind, title, text) =>
+  el("div", { class: "notice " + kind, role: "alert" }, el("strong", {}, tr(title)), el("p", {}, tr(text)));
+
+function safetyNotices() {
+  const out = [];
+  if (Engine.crisis(state.query)) out.push(notice("urgent", "crisisT", "crisisD"));
+  if (state.flags.length || Engine.redFlags(state.query).length) out.push(notice("urgent", "urgentT", "urgentD"));
+  return out;
+}
+
+function suggestions() {
+  const box = $("#suggest"), alerts = $("#alerts");
+  alerts.replaceChildren(...safetyNotices());
+  box.replaceChildren();
+  if (!state.query.trim()) return;
+  const found = Engine.search(state.query).filter(id => !state.symptoms.includes(id));
+  if (found.length) {
+    box.append(el("b", {}, tr("matches")), ...found.slice(0, 6).map(id =>
+      chip("+ " + SYMPTOMS[id].label[lang], false, () => { toggle(state.symptoms, id); render(); $("#search").focus(); })));
+  } else if (!Engine.search(state.query).length && !alerts.children.length) {
+    box.append(el("p", {}, tr("noMatch")));
+  }
+}
+
+const views = [
+  () => [
+    el("h2", { tabindex: "-1" }, tr("q1")),
+    el("p", {}, tr("q1h")),
+    el("input", { id: "search", type: "search", autocomplete: "off", value: state.query, placeholder: tr("searchPh"), "aria-label": tr("q1"),
+      oninput: e => { state.query = e.target.value; suggestions(); updateNext(); } }),
+    el("div", { id: "alerts" }),
+    el("div", { id: "suggest", class: "chips", "aria-live": "polite" }),
+    el("div", { class: "chips" }, ...Object.entries(SYMPTOMS).map(([id, s]) =>
+      chip(s.label[lang], state.symptoms.includes(id), () => { toggle(state.symptoms, id); refresh(); }, "s-" + id))),
+    el("p", { class: "selected" }, el("b", {}, tr("selected") + ": "),
+      state.symptoms.map(id => SYMPTOMS[id].label[lang]).join(", ") || tr("none"))
+  ],
+  () => [
+    el("h2", { tabindex: "-1" }, tr("q2")),
+    el("div", { class: "options" }, ...[0, 1, 2, 3].map(i =>
+      chip(tr("d" + i), state.days === i, () => { state.days = i; refresh(); }, "d" + i)))
+  ],
+  () => [
+    el("h2", { tabindex: "-1" }, tr("q3")),
+    el("div", { class: "options" }, ...["stress", "sleep", "exert", "food", "water", "dust", "sick", "unknown"].map(c =>
+      chip(tr("c_" + c), state.cause === c, () => { state.cause = c; refresh(); }, "c-" + c)))
+  ],
+  () => [
+    el("h2", { tabindex: "-1" }, tr("q4")),
+    el("div", { class: "options" }, ...["chest", "breath", "stroke", "faint", "head", "neck", "blood", "leg", "belly"].map(f =>
+      chip(tr("r_" + f), state.flags.includes(f), () => { toggle(state.flags, f); refresh(); }, "r-" + f))),
+    el("label", { class: "check" }, el("input", { id: "risk", type: "checkbox", checked: state.risk,
+      onchange: e => { state.risk = e.target.checked; } }), tr("risk")),
+    ...safetyNotices()
+  ],
+  () => {
+    const alerts = safetyNotices();
+    const head = el("h2", { tabindex: "-1" }, tr("s5"));
+    // An emergency replaces the ranking altogether.
+    if (alerts.length) return [head, ...alerts];
+    const results = Engine.rank(state);
+    return [
+      head,
+      (state.days === 3 || state.risk) && el("div", { class: "notice warn" }, el("p", {}, tr("seeDoc"))),
+      ...(results.length ? [el("p", {}, tr("resNote")), ...results.map(r =>
+        el("article", { class: "result" },
+          el("h3", {}, r.condition.name[lang]),
+          el("p", { class: "score" }, `${r.percent}% ${tr("match")} (${r.matched}/${r.total})`),
+          el("progress", { max: "100", value: r.percent, "aria-hidden": "true" }),
+          el("h4", {}, tr("care")), el("p", {}, r.condition.care[lang]),
+          el("h4", {}, tr("when")), el("p", {}, r.condition.see[lang])))]
+        : [el("p", {}, tr("noRes"))])
+    ];
+  }
+];
+
+function canContinue() {
+  if (state.step === 0) return state.symptoms.length > 0 || Engine.redFlags(state.query).length > 0 || Engine.crisis(state.query);
+  if (state.step === 1) return state.days !== null;
+  if (state.step === 2) return state.cause !== null;
+  return true;
+}
+function updateNext() { const b = $("#next"); if (b) b.disabled = !canContinue(); }
+
+function reset() {
+  Object.assign(state, { symptoms: [], query: "", days: null, cause: null, flags: [], risk: false });
+  go(0);
+}
+
+function render() {
+  const s = state.step;
+  $("#steps").replaceChildren(...[1, 2, 3, 4, 5].map(i =>
+    el("li", { "aria-current": i - 1 === s ? "step" : false, class: i - 1 < s ? "done" : "" }, el("span", {}, tr("s" + i)))));
+  const nav = el("div", { class: "actions" },
+    s > 0 && el("button", { type: "button", class: "btn ghost", onclick: () => go(s - 1) }, tr("back")),
+    s < 4 ? el("button", { type: "button", class: "btn", id: "next", onclick: () => go(s + 1) }, tr(s === 3 ? "see" : "next"))
+          : el("button", { type: "button", class: "btn", onclick: reset }, tr("again")));
+  $("#wizard").replaceChildren(...views[s]().filter(Boolean), nav);
+  if (s === 0) suggestions();
+  updateNext();
+}
+
+function setLanguage(code) {
+  lang = Math.max(0, LANGS.findIndex(l => l[0] === code));
+  document.documentElement.lang = LANGS[lang][0];
+  $("#lang").value = LANGS[lang][0];
+  document.querySelectorAll("[data-t]").forEach(n => (n.textContent = tr(n.dataset.t)));
+  try { localStorage.setItem("vitalyn-lang", code); } catch {}
+  render();
+}
+
+$("#lang").append(...LANGS.map(([code, name]) => el("option", { value: code }, name)));
+$("#lang").addEventListener("change", e => setLanguage(e.target.value));
+let saved = null;
+try { saved = localStorage.getItem("vitalyn-lang"); } catch {}
+setLanguage(saved || navigator.language.slice(0, 2));

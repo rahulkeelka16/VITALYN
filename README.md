@@ -1,0 +1,22 @@
+# VITALYN
+
+Website prototype for VITALYN by Vitanova Technologies: a rule-based symptom check in English, Hindi, Marathi and Spanish.
+
+**Prototype only.** The medical rules, advice and translations have not been reviewed by a doctor or native-speaker reviewer. Get both reviewed before real users rely on it.
+
+## Run
+Open `index.html` in a browser. There is no build step and no server.
+
+## Publish with GitHub Pages
+Repository **Settings → Pages → Deploy from a branch → main / (root)**.
+
+## Files
+| File | Contents |
+|---|---|
+| `data.js` | symptoms, search words, conditions, warning words |
+| `engine.js` | fuzzy search and criteria-match ranking |
+| `i18n.js` | interface text in four languages |
+| `app.js`, `index.html`, `styles.css` | interface |
+
+## How ranking works
+Each condition lists symptoms, a typical duration and typical causes. Match % = criteria matched ÷ total criteria. It is not a probability. Warning signs replace the ranking with an emergency notice.

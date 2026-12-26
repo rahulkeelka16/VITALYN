@@ -1,0 +1,65 @@
+// Rule-based search and ranking. No AI, no network calls.
+const Engine = (() => {
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .normalize("NFC").replace(/['’]/g, "").replace(/ँ/g, "ं").replace(/़/g, "");
+  const tokens = s => norm(s).match(/[\p{L}\p{M}\p{N}]+/gu) || [];
+
+  // True if a and b differ by at most one insert, delete, swap or replace.
+  function near(a, b) {
+    if (a === b) return true;
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) ||
+      a.slice(i + 1) === b.slice(i) ||
+      (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
+
+  function phraseScore(query, phrase) {
+    const words = tokens(phrase);
+    let total = 0;
+    for (const w of words) {
+      let best = 0;
+      for (const q of query) {
+        if (q === w) best = 1;
+        else if (q.length >= 3 && w.startsWith(q)) best = Math.max(best, 0.7);
+        else if (w.length >= 5 && near(q, w)) best = Math.max(best, 0.8);
+      }
+      if (!best) return 0; // every word of the phrase must be present
+      total += best;
+    }
+    // Longer phrases are more specific, so they rank higher.
+    return total / words.length + words.length * 0.1;
+  }
+
+  function search(text) {
+    const q = tokens(text);
+    if (!q.length) return [];
+    return Object.entries(SYMPTOMS)
+      .map(([id, s]) => ({ id, score: Math.max(...[...s.label, ...s.words].map(p => phraseScore(q, p))) }))
+      .filter(r => r.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .map(r => r.id);
+  }
+
+  // Exact phrase check for safety notices. Over-warning is acceptable here.
+  const contains = (text, phrase) => norm(text).includes(norm(phrase));
+  const redFlags = text => Object.keys(RED_WORDS).filter(k => RED_WORDS[k].some(p => contains(text, p)));
+  const crisis = text => CRISIS_WORDS.some(p => contains(text, p));
+
+  function rank({ symptoms, days, cause }) {
+    return CONDITIONS
+      .filter(c => c.key.some(k => symptoms.includes(k)))
+      .map(c => {
+        const hit = c.symptoms.filter(s => symptoms.includes(s)).length;
+        const matched = hit + c.days.includes(days) + c.causes.includes(cause);
+        const total = c.symptoms.length + 2;
+        return { condition: c, percent: Math.round(100 * matched / total), matched, total };
+      })
+      .filter(r => r.percent >= 40)
+      .sort((a, b) => b.percent - a.percent || b.matched - a.matched)
+      .slice(0, 3);
+  }
+
+  return { search, redFlags, crisis, rank };
+})();
