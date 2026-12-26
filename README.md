@@ -18,6 +18,7 @@ Repository **Settings → Pages → Deploy from a branch → main / (root)**.
 | `i18n.js` | interface text in four languages |
 | `index.html` | home page |
 | `check.html` | symptom check page |
+| `about.html` | pillars and team |
 | `app.js`, `styles.css` | behaviour and design |
 
 ## How ranking works
