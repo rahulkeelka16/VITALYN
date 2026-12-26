@@ -84,12 +84,12 @@ const views = [
   ],
   () => [
     el("h2", { tabindex: "-1" }, tr("q3")),
-    el("div", { class: "options" }, ...["stress", "sleep", "exert", "food", "water", "dust", "sick", "unknown"].map(c =>
+    el("div", { class: "options" }, ...causesFor(state.symptoms).map(c =>
       chip(tr("c_" + c), state.cause === c, () => { state.cause = c; refresh(); }, "c-" + c)))
   ],
   () => [
     el("h2", { tabindex: "-1" }, tr("q4")),
-    el("div", { class: "options" }, ...["chest", "breath", "stroke", "faint", "head", "neck", "blood", "leg", "belly", "appx", "preg"].map(f =>
+    el("div", { class: "options" }, ...flagsFor(state.symptoms).map(f =>
       chip(tr("r_" + f), state.flags.includes(f), () => { toggle(state.flags, f); refresh(); }, "r-" + f))),
     el("label", { class: "check" }, el("input", { id: "risk", type: "checkbox", checked: state.risk,
       onchange: e => { state.risk = e.target.checked; } }), tr("risk")),
@@ -113,7 +113,15 @@ const views = [
           el("h4", {}, tr("care")), el("p", {}, r.condition.care[lang]),
           el("h4", {}, tr("when")), el("p", {}, r.condition.see[lang]),
           MORE[r.condition.id] && el("a", { href: "https://medlineplus.gov/" + MORE[r.condition.id], target: "_blank", rel: "noopener" }, tr("readMore"))))]
-        : [el("p", {}, tr("noRes"))])
+        : state.symptoms.length ? [] : [el("p", {}, tr("noRes"))]),
+      state.symptoms.length && el("h3", {}, tr("basic")),
+      ...state.symptoms.map(id => {
+        const [, , care, see, page] = INFO[id];
+        return el("article", { class: "result" },
+          el("h3", {}, SYMPTOMS[id].label[lang]), el("p", {}, care[lang]),
+          el("h4", {}, tr("when")), el("p", {}, see[lang]),
+          page && el("a", { href: "https://medlineplus.gov/" + page, target: "_blank", rel: "noopener" }, tr("readMore")));
+      })
     ];
   }
 ];
@@ -132,6 +140,9 @@ function reset() {
 }
 
 function render() {
+  // Drop answers that no longer belong to the chosen symptoms.
+  if (state.cause && !causesFor(state.symptoms).includes(state.cause)) state.cause = null;
+  state.flags = state.flags.filter(f => flagsFor(state.symptoms).includes(f));
   if (!$("#wizard")) return; // the home page has no symptom check
   const s = state.step;
   $("#steps").replaceChildren(...[1, 2, 3, 4, 5].map(i =>

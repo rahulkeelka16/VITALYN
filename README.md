@@ -14,6 +14,7 @@ Repository **Settings → Pages → Deploy from a branch → main / (root)**.
 | File | Contents |
 |---|---|
 | `data.js` | symptoms, search words, conditions, warning words |
+| `care.js` | home care, causes and warning signs per symptom |
 | `engine.js` | fuzzy search and criteria-match ranking |
 | `i18n.js` | interface text in four languages |
 | `index.html` | home page |

@@ -60,7 +60,11 @@ const Engine = (() => {
 
   // Exact phrase check for safety notices. Over-warning is acceptable here.
   const contains = (text, phrase) => norm(text).includes(norm(phrase));
-  const redFlags = text => Object.keys(RED_WORDS).filter(k =>
+  // A nosebleed, cut or period is not the "internal bleeding" warning by itself.
+  const outer = ["nose","naak","नाक","nariz","cut","period","periods","पाळी"];
+  const inner = ["vomit","vomiting","stool","urine","cough","coughing","उल्टी","उलटी","मल","पेशाब","लघवी"];
+  const minorBleed = text => { const w = tokens(text); return has(w, outer) && !has(w, inner); };
+  const redFlags = text => Object.keys(RED_WORDS).filter(k => !(k === "r_blood" && minorBleed(text))).filter(k =>
     RED_WORDS[k].some(p => contains(text, p)) || (k === "r_chest" && painIn(tokens(text)).includes(k)));
   const crisis = text => CRISIS_WORDS.some(p => contains(text, p));
 

@@ -26,6 +26,9 @@ const SYMPTOMS = {
 // A trailing * matches any ending (used for Hindi and Marathi word forms).
 const PAIN_WORDS = ["ব্যথা*", "বেদনা", "வலி*", "నొప్పి*", "દુખ*", "દર્દ","pain","pains","paining","painful","hurt","hurts","hurting","ache","aches","aching","sore","dard","dukh*","दर्द","दुख*","duele","duelen","dolor"];
 const BODY_PARTS = {
+ toothache:["tooth","teeth","daant","dant","दाँत","दांत","दात*","muela","diente"],
+ earache:["ear","ears","kaan","कान*","oido"],
+ jointpain:["joint","joints","jodo","जोड़*","सांध*"],
  headache:["মাথা*", "தலை*", "తల", "માથ*","head","sir","sar","सिर","सर","डोक*","cabeza"],
  legpain:["পা", "পায়ে", "கால்*", "కాలు", "కాళ్ళ*", "પગ*","leg","legs","knee","knees","calf","thigh","ankle","foot","feet","pair","paer","paay","पैर*","पाय*","घुटन*","गुडघ*","pierna","piernas","rodilla","pie","pies"],
  stomachpain:["ओटीपोट*","পেট*", "வயிற*", "కడుపు*", "પેટ*","stomach","tummy","belly","abdomen","pet","पेट","पोट*","estomago","barriga"],
