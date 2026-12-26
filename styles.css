@@ -19,8 +19,8 @@ select{font:inherit;padding:.4rem .6rem;border-radius:8px}
 .proto{margin:0;padding:.5rem 1rem;background:#fff1c2;color:#4d3800;text-align:center;font-size:.95rem}
 section,footer{padding:3rem max(1rem,calc((100% - 1100px)/2))}
 .dark{background:var(--navy);color:#fff}
-.hero,.ignore{display:grid;gap:2.5rem;grid-template-columns:1.4fr 1fr;align-items:center}
-.hero img,.ignore img{justify-self:center;max-height:440px;border-radius:16px}
+.hero{display:grid;gap:2.5rem;grid-template-columns:1.4fr 1fr;align-items:center}
+.hero img{justify-self:center;max-height:440px;border-radius:16px}
 .btn{display:inline-block;font:inherit;font-weight:600;background:var(--teal);color:#fff;border:2px solid var(--teal);border-radius:10px;padding:.7rem 1.6rem;cursor:pointer;text-decoration:none}
 .btn.ghost{background:#fff;color:var(--teal)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
@@ -52,22 +52,15 @@ input[type=search]{width:100%;font:inherit;font-size:1.15rem;padding:.8rem 1rem;
 .result{border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0}
 .score{margin:0;color:var(--teal);font-weight:700}
 progress{width:100%;accent-color:var(--teal)}
-.quote{color:var(--teal);font-weight:700}
-.grid{display:grid;gap:1rem;list-style:none;padding:0}
-.two{grid-template-columns:1fr 1fr}
-.three{grid-template-columns:repeat(3,1fr);margin-bottom:2.5rem}
-.five{grid-template-columns:repeat(5,1fr)}
-article h3{font-size:1.15rem}
-.grid article,.grid li{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:1rem}
-#how .grid{counter-reset:h}
-#how li{counter-increment:h;font-weight:600}
-#how li::before{content:"0" counter(h);display:block;color:var(--teal);font-size:1.6rem}
-.team b{display:block}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:2}
 @media (max-width:760px){
- .hero,.ignore,.two,.three,.five{grid-template-columns:1fr}
+ .hero{grid-template-columns:1fr}
  .steps li span{display:none}
  .steps li[aria-current] span{display:inline}
  section,footer{padding-top:2rem;padding-bottom:2rem}
 }
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column}
+.hero{flex:1;align-content:center}
+footer{padding-top:1rem;padding-bottom:1rem;font-size:.9rem}

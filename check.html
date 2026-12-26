@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check symptoms – VITALYN</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#check" data-t="skip"></a>
+<header>
+  <a href="index.html" class="brand"><img src="assets/logo.jpg" alt="Vitalyn"></a>
+  <nav>
+    <a href="index.html" data-t="navHome"></a>
+    <a href="check.html" data-t="navCheck"></a>
+  </nav>
+  <label class="lang"><span data-t="language"></span><select id="lang"></select></label>
+</header>
+<p class="proto" data-t="proto"></p>
+<main>
+  <section id="check">
+    <ol class="steps" id="steps"></ol>
+    <div class="card" id="wizard"></div>
+  </section>
+
+</main>
+<footer class="dark"><p data-t="foot"></p></footer>
+<script src="i18n.js"></script>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

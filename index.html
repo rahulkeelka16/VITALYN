@@ -7,67 +7,26 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#check" data-t="skip"></a>
+<a class="skip" href="#main" data-t="skip"></a>
 <header>
-  <a href="#top" class="brand"><img src="assets/logo.jpg" alt="Vitalyn"></a>
+  <a href="index.html" class="brand"><img src="assets/logo.jpg" alt="Vitalyn"></a>
   <nav>
-    <a href="#check" data-t="navCheck"></a>
-    <a href="#how" data-t="navHow"></a>
-    <a href="#about" data-t="navAbout"></a>
+    <a href="index.html" data-t="navHome"></a>
+    <a href="check.html" data-t="navCheck"></a>
   </nav>
   <label class="lang"><span data-t="language"></span><select id="lang"></select></label>
 </header>
 <p class="proto" data-t="proto"></p>
-<main id="top">
+<main id="main">
   <section class="hero dark">
     <div>
       <h1 data-t="heroTitle"></h1>
       <p data-t="heroText"></p>
-      <a class="btn" href="#check" data-t="start"></a>
+      <a class="btn" href="check.html" data-t="start"></a>
     </div>
     <img src="assets/hero.jpg" alt="">
   </section>
 
-  <section id="check">
-    <ol class="steps" id="steps"></ol>
-    <div class="card" id="wizard"></div>
-  </section>
-
-  <section class="ignore">
-    <div>
-      <h2 data-t="ignoreTitle"></h2>
-      <p class="quote" data-t="ignoreQuote"></p>
-      <div class="grid two">
-        <article><h3 data-t="delayT"></h3><p data-t="delayD"></p></article>
-        <article><h3 data-t="discT"></h3><p data-t="discD"></p></article>
-      </div>
-    </div>
-    <img src="assets/symptom.jpg" alt="" loading="lazy">
-  </section>
-
-  <section id="how" class="dark">
-    <h2 data-t="howTitle"></h2>
-    <ol class="grid five">
-      <li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li><li data-t="s4"></li><li data-t="s5"></li>
-    </ol>
-  </section>
-
-  <section id="about">
-    <h2 data-t="pillars"></h2>
-    <div class="grid three">
-      <article><h3 data-t="p1"></h3><p data-t="p1d"></p></article>
-      <article><h3 data-t="p2"></h3><p data-t="p2d"></p></article>
-      <article><h3 data-t="p3"></h3><p data-t="p3d"></p></article>
-    </div>
-    <h2 data-t="team"></h2>
-    <ul class="grid five team">
-      <li><b>Rohit Keelka</b>CEO</li>
-      <li><b>Soham</b>CFO</li>
-      <li><b>Musharraf</b>COO</li>
-      <li><b>Rahul Keelka</b><span data-t="mkt"></span></li>
-      <li><b>Vanshu Goyal</b>HR</li>
-    </ul>
-  </section>
 </main>
 <footer class="dark"><p data-t="foot"></p></footer>
 <script src="i18n.js"></script>

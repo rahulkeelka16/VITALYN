@@ -33,7 +33,7 @@ function go(step) {
   state.step = step;
   render();
   $("#wizard h2").focus({ preventScroll: true });
-  $("#check").scrollIntoView();
+  window.scrollTo(0, 0);
 }
 
 const notice = (kind, title, text) =>
@@ -126,6 +126,7 @@ function reset() {
 }
 
 function render() {
+  if (!$("#wizard")) return; // the home page has no symptom check
   const s = state.step;
   $("#steps").replaceChildren(...[1, 2, 3, 4, 5].map(i =>
     el("li", { "aria-current": i - 1 === s ? "step" : false, class: i - 1 < s ? "done" : "" }, el("span", {}, tr("s" + i)))));

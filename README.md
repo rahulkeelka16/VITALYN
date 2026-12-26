@@ -16,7 +16,9 @@ Repository **Settings → Pages → Deploy from a branch → main / (root)**.
 | `data.js` | symptoms, search words, conditions, warning words |
 | `engine.js` | fuzzy search and criteria-match ranking |
 | `i18n.js` | interface text in four languages |
-| `app.js`, `index.html`, `styles.css` | interface |
+| `index.html` | home page |
+| `check.html` | symptom check page |
+| `app.js`, `styles.css` | behaviour and design |
 
 ## How ranking works
 Each condition lists symptoms, a typical duration and typical causes. Match % = criteria matched ÷ total criteria. It is not a probability. Warning signs replace the ranking with an emergency notice.
