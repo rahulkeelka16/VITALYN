@@ -43,12 +43,16 @@ const Engine = (() => {
   // Body parts mentioned together with a pain word.
   const painIn = words => has(words, PAIN_WORDS) ? Object.keys(BODY_PARTS).filter(k => has(words, BODY_PARTS[k])) : [];
 
+  // Stomach pain described as low down or to one side.
+  const lowSide = words => painIn(words).includes("stomachpain") && has(words, LOW_SIDE);
+
   function search(text) {
     const q = tokens(text);
     if (!q.length) return [];
     const parts = painIn(q);
+    if (lowSide(q)) parts.push("lowerbelly");
     return Object.entries(SYMPTOMS)
-      .map(([id, s]) => ({ id, score: Math.max(parts.includes(id) ? 1.5 : 0, ...[...s.label, ...s.words].map(p => phraseScore(q, p))) }))
+      .map(([id, s]) => ({ id, score: Math.max(parts.includes(id) ? (id === "lowerbelly" ? 1.8 : 1.5) : 0, ...[...s.label, ...s.words].map(p => phraseScore(q, p))) }))
       .filter(r => r.score > 0)
       .sort((a, b) => b.score - a.score)
       .map(r => r.id);
@@ -74,5 +78,7 @@ const Engine = (() => {
       .slice(0, 3);
   }
 
-  return { search, redFlags, crisis, rank };
+  const lowBelly = text => lowSide(tokens(text));
+
+  return { search, redFlags, crisis, rank, lowBelly };
 })();

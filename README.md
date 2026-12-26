@@ -23,3 +23,6 @@ Repository **Settings → Pages → Deploy from a branch → main / (root)**.
 
 ## How ranking works
 Each condition lists symptoms, a typical duration and typical causes. Match % = criteria matched ÷ total criteria. It is not a probability. Warning signs replace the ranking with an emergency notice.
+
+## Sources
+Some conditions were checked against MedlinePlus (US National Library of Medicine), and results link to it. The text is our own summary and has not been reviewed by a doctor. Symptom words for Bengali, Tamil, Telugu and Gujarati are basic and untested by native speakers.

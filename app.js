@@ -43,6 +43,10 @@ function safetyNotices() {
   const out = [];
   if (Engine.crisis(state.query)) out.push(notice("urgent", "crisisT", "crisisD"));
   if (state.flags.length || Engine.redFlags(state.query).length) out.push(notice("urgent", "urgentT", "urgentD"));
+  if (state.symptoms.includes("lowerbelly") || Engine.lowBelly(state.query)) {
+    out.push(notice("warn", "sideT", "sideD"));
+    out[out.length - 1].append(el("a", { href: "https://medlineplus.gov/appendicitis.html", target: "_blank", rel: "noopener" }, tr("readMore")));
+  }
   return out;
 }
 
@@ -85,7 +89,7 @@ const views = [
   ],
   () => [
     el("h2", { tabindex: "-1" }, tr("q4")),
-    el("div", { class: "options" }, ...["chest", "breath", "stroke", "faint", "head", "neck", "blood", "leg", "belly"].map(f =>
+    el("div", { class: "options" }, ...["chest", "breath", "stroke", "faint", "head", "neck", "blood", "leg", "belly", "appx", "preg"].map(f =>
       chip(tr("r_" + f), state.flags.includes(f), () => { toggle(state.flags, f); refresh(); }, "r-" + f))),
     el("label", { class: "check" }, el("input", { id: "risk", type: "checkbox", checked: state.risk,
       onchange: e => { state.risk = e.target.checked; } }), tr("risk")),
@@ -95,10 +99,11 @@ const views = [
     const alerts = safetyNotices();
     const head = el("h2", { tabindex: "-1" }, tr("s5"));
     // An emergency replaces the ranking altogether.
-    if (alerts.length) return [head, ...alerts];
+    if (alerts.some(n => n.classList.contains("urgent"))) return [head, ...alerts];
     const results = Engine.rank(state);
     return [
       head,
+      ...alerts,
       (state.days === 3 || state.risk) && el("div", { class: "notice warn" }, el("p", {}, tr("seeDoc"))),
       ...(results.length ? [el("p", {}, tr("resNote")), ...results.map(r =>
         el("article", { class: "result" },
@@ -106,7 +111,8 @@ const views = [
           el("p", { class: "score" }, `${r.percent}% ${tr("match")} (${r.matched}/${r.total})`),
           el("progress", { max: "100", value: r.percent, "aria-hidden": "true" }),
           el("h4", {}, tr("care")), el("p", {}, r.condition.care[lang]),
-          el("h4", {}, tr("when")), el("p", {}, r.condition.see[lang])))]
+          el("h4", {}, tr("when")), el("p", {}, r.condition.see[lang]),
+          MORE[r.condition.id] && el("a", { href: "https://medlineplus.gov/" + MORE[r.condition.id], target: "_blank", rel: "noopener" }, tr("readMore"))))]
         : [el("p", {}, tr("noRes"))])
     ];
   }
