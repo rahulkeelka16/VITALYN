@@ -4,47 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About – VITALYN</title>
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header>
-  <a href="index.html?v=11" class="home" data-t="navHome">Home</a>
-  <a href="index.html?v=11" class="brand"><img src="assets/logo.jpg" alt="Vitalyn"></a>
+  <a href="index.html?v=12" class="home" data-t="navHome">Home</a>
+  <a href="index.html?v=12" class="brand"><img src="assets/logo.jpg" alt="Vitalyn"></a>
   <nav>
-    <a href="check.html?v=11" data-t="navCheck">Check symptoms</a>
-    <a href="about.html?v=11" data-t="navAbout">About</a>
-    <a href="account.html?v=11" data-t="navLogin">Log in</a>
+    <a href="check.html?v=12" data-t="navCheck">Check symptoms</a>
+    <a href="about.html?v=12" data-t="navAbout">About</a>
+    <a href="account.html?v=12" data-t="navLogin">Log in</a>
   </nav>
   <label class="lang"><span data-t="language">Language</span><select id="lang"></select></label>
 </header>
 <p class="proto" data-t="proto">Prototype: the medical content has not yet been reviewed by a doctor. Do not rely on it for health decisions.</p>
-<main id="main">
-  <section class="about-hero dark">
-    <h1 data-t="aboutTitle">About VITALYN</h1>
-    <p class="mission" data-t="mission">Making healthcare accessible, convenient and affordable.</p>
+<main id="main" class="app-about">
+  <section class="app-id">
+    <img src="assets/logo.jpg" alt="" width="96">
+    <h1>VITALYN</h1>
+    <p data-t="mission">Making healthcare accessible, convenient and affordable.</p>
+    <small data-t="version">Version 1.0 (prototype)</small>
+  </section>
+  <section>
+    <h2 data-t="aboutTitle">About VITALYN</h2>
     <p data-t="aboutText">VITALYN, by Vitanova Technologies, helps people understand their symptoms, explore their options and reach appropriate care.</p>
-    <a class="btn" href="check.html" data-t="start">Start symptom check</a>
+    <ul class="rows">
+      <li><h3 data-t="p1">Affordability</h3><p data-t="p1d">The rule-based symptom check is free.</p></li>
+      <li><h3 data-t="p2">Accessibility</h3><p data-t="p2d">Plain language, in more than one language.</p></li>
+      <li><h3 data-t="p3">Convenience</h3><p data-t="p3d">Use it on your phone, whenever you need it.</p></li>
+    </ul>
   </section>
-  <section class="about-band">
-    <h2 data-t="ignoreTitle">We often ignore the smallest signs.</h2>
-    <p class="quote" data-t="ignoreQuote">Not every small symptom is dangerous, but ignoring every small symptom isn't wise.</p>
-    <div class="grid two">
-      <article><h3 data-t="delayT">Delayed attention</h3><p data-t="delayD">A health problem may be noticed later than it should be.</p></article>
-      <article><h3 data-t="discT">Longer discomfort</h3><p data-t="discD">Avoidable discomfort can continue without simple, timely guidance.</p></article>
-    </div>
-  </section>
-  <section class="about-band alt">
+  <section>
     <h2 data-t="howTitle">Guidance in a few simple steps</h2>
-    <ol class="grid five flow"><li data-t="s1">Symptoms</li><li data-t="s2">When it started</li><li data-t="s3">Possible cause</li><li data-t="s4">Safety check</li><li data-t="s5">Results</li></ol>
+    <ol><li data-t="s1">Symptoms</li><li data-t="s2">When it started</li><li data-t="s3">Possible cause</li><li data-t="s4">Safety check</li><li data-t="s5">Results</li></ol>
   </section>
-  <section class="about-band">
-    <h2 data-t="pillars">Three pillars</h2>
-    <div class="grid three">
-      <article><h3 data-t="p1">Affordability</h3><p data-t="p1d">The rule-based symptom check is free.</p></article>
-      <article><h3 data-t="p2">Accessibility</h3><p data-t="p2d">Plain language, in more than one language.</p></article>
-      <article><h3 data-t="p3">Convenience</h3><p data-t="p3d">Use it on your phone, whenever you need it.</p></article>
-    </div>
+  <section>
+    <h2 data-t="faqT">Frequently asked questions</h2>
+    <details><summary data-t="faqQ1">Is VITALYN a doctor?</summary><p data-t="faqA1">No. It gives general guidance using preset rules and does not diagnose. See a doctor for medical advice.</p></details>
+    <details><summary data-t="faqQ2">Is it free?</summary><p data-t="faqA2">Yes. The symptom check is free.</p></details>
+    <details><summary data-t="faqQ3">What happens to my data?</summary><p data-t="faqA3">Your answers stay on your device unless you log in and choose to save them. Saved checks are stored with Google Firebase, and you can delete them at any time.</p></details>
+  </section>
+  <section>
     <h2 data-t="team">The team at Vitanova Technologies</h2>
     <ul class="grid five team">
       <li><b>Rohit Keelka</b>CEO</li>
@@ -54,14 +55,15 @@
       <li><b>Vanshu Goyal</b>HR</li>
     </ul>
   </section>
+  <p class="copy">© 2026 Vitanova Technologies</p>
 </main>
 <footer class="dark"><p data-t="foot">VITALYN gives general guidance using preset rules, not AI diagnosis. It does not replace a doctor, a physical examination or emergency services. Your answers stay on your device unless you log in and choose to save them.</p></footer>
-<script src="firebase-config.js?v=11"></script>
-<script src="i18n.js?v=11"></script>
-<script src="data.js?v=11"></script>
-<script src="care.js?v=11"></script>
-<script src="engine.js?v=11"></script>
-<script src="app.js?v=11"></script>
-<script type="module" src="account.js?v=11"></script>
+<script src="firebase-config.js?v=12"></script>
+<script src="i18n.js?v=12"></script>
+<script src="data.js?v=12"></script>
+<script src="care.js?v=12"></script>
+<script src="engine.js?v=12"></script>
+<script src="app.js?v=12"></script>
+<script type="module" src="account.js?v=12"></script>
 </body>
 </html>

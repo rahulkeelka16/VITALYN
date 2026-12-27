@@ -86,14 +86,21 @@ header .lang{margin-left:auto}
 .ad{width:180px;flex:none;align-self:center;margin:1rem;padding:1rem;text-align:center;background:#fff;color:var(--ink);border:1px dashed #8aa;border-radius:12px;font-size:.95rem}
 .ad small{display:block;font-size:.75rem;color:#566}
 .ad-icon{display:block;font-size:2rem;color:var(--teal)}
-.about-hero{text-align:center;background:radial-gradient(circle at 80% 10%,rgba(0,166,160,.45),transparent 50%),linear-gradient(135deg,#06182a,#0a2c45)}
-.mission{color:var(--mint);font-size:1.3rem;font-weight:700}
-.about-band h2{text-align:center}
-.about-band .quote{text-align:center}
-.about-band.alt{background:#e3f5f5}
-.about-band article,.about-band li{border-top:4px solid var(--teal)}
-.two{grid-template-columns:1fr 1fr}
-.flow{counter-reset:f}
-.flow li{counter-increment:f;font-weight:600;text-align:center}
-.flow li::before{content:counter(f);display:block;color:var(--teal);font-size:1.8rem}
-@media (max-width:900px){.home-row{flex-direction:column}.ad{width:auto;align-self:stretch}.two{grid-template-columns:1fr}}
+@media (max-width:900px){.home-row{flex-direction:column}.ad{width:auto;align-self:stretch}}
+.app-about{max-width:640px;width:100%;margin:0 auto;padding:1rem;box-sizing:border-box}
+.app-about section{background:#fff;color:var(--ink);border-radius:16px;padding:1.2rem;margin:0 0 1rem}
+.app-about h2{font-size:1.25rem;margin-top:0}
+.app-id{text-align:center}
+.app-id img{border-radius:20px}
+.app-id h1{margin:.4rem 0 0}
+.app-id small{color:#566}
+.rows{list-style:none;padding:0;margin:0}
+.rows li{border-top:1px solid #dde8ea;padding:.6rem 0}
+.rows h3,.rows p{margin:.1rem 0}
+.app-about details{border-top:1px solid #dde8ea;padding:.8rem 0}
+.app-about summary{cursor:pointer;font-weight:600}
+.app-about .team{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.app-about .team li{border:1px solid #dde8ea}
+.copy{text-align:center;color:#566;font-size:.85rem}
+.app-id img{display:block;margin:0 auto}
+.app-about .app-id h1{color:#06716d}
