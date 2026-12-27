@@ -93,7 +93,7 @@ function combine(piece) {
 const Decode = (() => {
   const FILLER = new Set(("i am im a an the my me is are was it its have has having had been be from since for of in on at to and or but with some very too also lot little bit " +
     "feel feeling felt get getting got suffering problem issue please help what should do can day days week weeks month months year years today yesterday ago last past morning night " +
-    "mujhe mera meri hai hain ho raha rahi se mein bhi aur kya मुझे मेरा मेरी है हैं हो रहा रही से में भी और क्या मला माझे माझा आहे आणि tengo me mi el la un una y de desde hace estoy").split(" "));
+    "mujhe mera meri mere hai hain ho raha rahi rha rhi rhe rahe hota hoti se mein mai bhi aur kya bahut bhut thoda kal din ke ka ki ko par tha thi मुझे मेरा मेरी है हैं हो रहा रही से में भी और क्या मला माझे माझा आहे आणि tengo me mi el la un una y de desde hace estoy").split(" "));
   const KEEP = "appetite|energy|sleep|motion";
   // "no fever" / "without cough" / "बुखार नहीं है" are things the person does not have.
   const NEG_BEFORE = new RegExp(`\\b(?:no|without|not having|dont have|do not have|sin|no tengo)\\s+(?:any\\s+|a\\s+|an\\s+)?(?!(?:${KEEP})\\b)([a-z]+(?:\\s+(?:pain|ache))?)`, "g");
@@ -117,13 +117,17 @@ const Decode = (() => {
 
   function read(text) {
     const found = new Set(), denied = new Set(), unknown = [], extra = [];
-    const clauses = text.toLowerCase().replace(/['’]/g, "").split(/[,.;!?।\n]+|\b(?:but|lekin|because|pero)\b|लेकिन|पण/);
+    const english = fromHinglish(text);
+    const clauses = english.replace(/['’]/g, "").split(/[,.;!?।\n]+|\b(?:but|lekin|because|pero)\b|लेकिन|पण/);
     for (let clause of clauses) {
       clause = clause.trim();
       if (!clause) continue;
       if (NEG_AFTER.test(clause) && !KEEP_AFTER.test(clause)) { Engine.search(clause, true).forEach(id => denied.add(id)); continue; }
       clause = clause.replace(NEG_BEFORE, (all, what) => { Engine.search(what, true).forEach(id => denied.add(id)); return " "; });
-      const ids = Engine.search(clause, true);
+      let ids = Engine.search(clause, true);
+      const has = (...list) => list.some(id => ids.includes(id));
+      if (has("kneepain", "anklepain", "heelpain", "hippain", "thighpain") && !/\bleg/.test(clause)) ids = ids.filter(id => id !== "legpain");
+      if (has("shoulderpain", "neckpain") && !/\bback\b/.test(clause)) ids = ids.filter(id => id !== "backpain");
       ids.forEach(id => found.add(id));
       // Say which parts were not understood, so nothing is silently ignored.
       for (const piece of clause.split(/\band\b|\balso\b|\baur\b|और|आणि|\by\b/)) {
@@ -136,7 +140,7 @@ const Decode = (() => {
       }
     }
     found.forEach(id => denied.delete(id));
-    const lower = text.toLowerCase();
+    const lower = english;
     return { symptoms: [...found], denied: [...denied], unknown, extra, days: duration(text), systems: SYSTEMS.filter(([, re]) => re.test(lower)).map(([name]) => name) };
   }
 

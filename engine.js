@@ -15,13 +15,14 @@ const Engine = (() => {
       (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
   }
 
-  function phraseScore(query, phrase, strict) {
+  function phraseScore(query, phrase, strict, exact) {
     const words = tokens(phrase);
     let total = 0;
     for (const w of words) {
       let best = 0;
       for (const q of query) {
-        if (q === w) best = 1;
+        if (q === w || (exact && (q === w + "s" || w === q + "s"))) best = 1;
+        else if (exact) continue;
         else if (!strict && q.length >= 3 && w.startsWith(q)) best = Math.max(best, 0.7);
         else if (w.length >= 5 && (!strict || q[0] === w[0]) && near(q, w)) best = Math.max(best, 0.8);
         // Long words may have two slips, e.g. "headake".
@@ -52,7 +53,7 @@ const Engine = (() => {
     const parts = painIn(q);
     if (lowSide(q)) parts.push("lowerbelly");
     return Object.entries(SYMPTOMS)
-      .map(([id, s]) => ({ id, score: Math.max(parts.includes(id) ? (id === "lowerbelly" ? 1.8 : 1.5) : 0, ...[...s.label, ...s.words].map(p => phraseScore(q, p, strict))) }))
+      .map(([id, s]) => ({ id, score: Math.max(parts.includes(id) ? (id === "lowerbelly" ? 1.8 : 1.5) : 0, ...[...s.label, ...s.words].map(p => phraseScore(q, p, strict, s.exact))) }))
       .filter(r => r.score > 0)
       .sort((a, b) => b.score - a.score)
       .map(r => r.id);
@@ -64,9 +65,10 @@ const Engine = (() => {
   const outer = ["gum","gums","मसूड़ों","हिरड्यांतून","nose","naak","नाक","nariz","cut","period","periods","पाळी"];
   const inner = ["vomit","vomiting","stool","urine","cough","coughing","उल्टी","उलटी","मल","पेशाब","लघवी"];
   const minorBleed = text => { const w = tokens(text); return has(w, outer) && !has(w, inner); };
-  const redFlags = text => Object.keys(RED_WORDS).filter(k => !(k === "r_blood" && minorBleed(text))).filter(k =>
-    RED_WORDS[k].some(p => contains(text, p)) || (k === "r_chest" && painIn(tokens(text)).includes(k)));
-  const crisis = text => CRISIS_WORDS.some(p => contains(text, p));
+  const bothForms = text => text + " . " + fromHinglish(text);
+  const redFlags = raw => { const text = bothForms(raw); return Object.keys(RED_WORDS).filter(k => !(k === "r_blood" && minorBleed(text))).filter(k =>
+    RED_WORDS[k].some(p => contains(text, p)) || (k === "r_chest" && painIn(tokens(text)).includes(k))); };
+  const crisis = text => CRISIS_WORDS.some(p => contains(bothForms(text), p));
 
   function rank({ symptoms, days, cause }) {
     return CONDITIONS
@@ -82,7 +84,7 @@ const Engine = (() => {
       .slice(0, 3);
   }
 
-  const lowBelly = text => lowSide(tokens(text));
+  const lowBelly = text => lowSide(tokens(fromHinglish(text)));
 
   return { search, redFlags, crisis, rank, lowBelly };
 })();
