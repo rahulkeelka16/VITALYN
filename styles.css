@@ -78,3 +78,6 @@ header .lang{margin-left:auto}
 .grid article,.grid li{background:#fff;color:var(--ink);border-radius:12px;padding:1rem}
 .team b{display:block}
 @media (max-width:760px){.three,.five{grid-template-columns:1fr}}
+.field{display:block;margin:.8rem 0;font-weight:600}
+.field input{display:block;width:100%;font:inherit;padding:.7rem;border:2px solid var(--line);border-radius:10px}
+#account .actions{justify-content:flex-start;flex-wrap:wrap}

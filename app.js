@@ -104,6 +104,7 @@ const views = [
     return [
       head,
       ...alerts,
+      state.symptoms.length && el("div", { id: "save" }),
       (state.days === 3 || state.risk) && el("div", { class: "notice warn" }, el("p", {}, tr("seeDoc"))),
       ...(results.length ? [el("p", {}, tr("resNote")), ...results.map(r =>
         el("article", { class: "result" },
@@ -140,6 +141,8 @@ function reset() {
 }
 
 function render() {
+  // account.js redraws its save button after each render.
+  queueMicrotask(() => document.dispatchEvent(new Event("vitalyn:render")));
   // Drop answers that no longer belong to the chosen symptoms.
   if (state.cause && !causesFor(state.symptoms).includes(state.cause)) state.cause = null;
   state.flags = state.flags.filter(f => flagsFor(state.symptoms).includes(f));

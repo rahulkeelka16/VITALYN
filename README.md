@@ -27,3 +27,13 @@ Each condition lists symptoms, a typical duration and typical causes. Match % = 
 
 ## Sources
 Some conditions were checked against MedlinePlus (US National Library of Medicine), and results link to it. The text is our own summary and has not been reviewed by a doctor. Symptom words for Bengali, Tamil, Telugu and Gujarati are basic and untested by native speakers.
+
+## Login (Firebase)
+Login stays off until `firebase-config.js` is filled in.
+1. Create a project at console.firebase.google.com and add a Web app.
+2. Authentication → enable Google and Email/Password. Add your site's domain (e.g. `rahulkeelka16.github.io`) under authorised domains.
+3. Firestore Database → create in `asia-south1` (Mumbai), production mode.
+4. Rules → paste `firestore.rules` and publish.
+5. Paste the web app settings into `firebase-config.js`.
+
+Before real users: publish a privacy policy with a contact address, and get legal advice on health data.
