@@ -24,7 +24,7 @@ const HINGLISH = [
   [/\bgal[ae] (me|mein|mai)?\b/g, "throat "], [/\bgala\b/g, "throat"], [/\baa?wa+[zj]\b/g, "voice"],
   [/\b(aankh|ankh|aakh)\w*/g, "eye"], [/\bpalak\w*/g, "eyelid"], [/\bka+n(o|on)?\b/g, "ear"], [/\bna+k\b/g, "nose"],
   [/\b(muh|munh|mooh)\b/g, "mouth"], [/\bda+nt\w*/g, "tooth"], [/\bmas(oo|u)d\w*/g, "gums"], [/\bjee?bh\b/g, "tongue"], [/\bhoth\w*|\bhont\w*/g, "lips"],
-  [/\b(seen[ae]|sine|chh?a+ti)\b/g, "chest"], [/\b(?<!my )(pet|pait)\b/g, "stomach"], [/\bpee?th\b/g, "back"], [/\bkamar\b/g, "back"],
+  [/\b(seen[ae]|sine|chh?a+ti)\b/g, "chest"], [/\b(?<!my )(pet|pait|peit)\b/g, "stomach"], [/\bpee?th\b/g, "back"], [/\bkamar\b/g, "back"],
   [/\bskin|\bchamd[ie]\b|\btwacha\b/g, "skin"], [/\bba+l(o|on)?\b/g, "hair"], [/\bna+khoon\w*|\bnakhun\w*/g, "nail"],
   [/\bpesha+b\b|\bsusu\b/g, "urine"], [/\b(tatti|potty|latrine)\b/g, "stool"],
   // what is wrong

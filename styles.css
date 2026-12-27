@@ -110,3 +110,7 @@ header .lang{margin-left:auto}
 #answer>.btn{display:inline-block;margin:.5rem 0}
 .understood{border-left:5px solid var(--teal)}
 .drop{border:0;background:none;cursor:pointer;color:#a33;font-size:1rem;padding:.2rem .5rem}
+.howlong{border:0;padding:0;margin:.8rem 0;display:flex;gap:.6rem;flex-wrap:wrap}
+.howlong legend{margin-bottom:.4rem;font-weight:600}
+.howlong input,.howlong select{font:inherit;padding:.6rem;border:2px solid var(--line);border-radius:10px}
+.howlong input{width:6rem}

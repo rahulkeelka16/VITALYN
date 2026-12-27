@@ -117,7 +117,7 @@ const Decode = (() => {
 
   function read(text) {
     const found = new Set(), denied = new Set(), unknown = [], extra = [];
-    const english = fromHinglish(text);
+    const english = fromHinglish(Spell.fix(text));
     const clauses = english.replace(/['’]/g, "").split(/[,.;!?।\n]+|\b(?:but|lekin|because|pero)\b|लेकिन|पण/);
     for (let clause of clauses) {
       clause = clause.trim();

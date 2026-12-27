@@ -15,6 +15,7 @@ Repository **Settings → Pages → Deploy from a branch → main / (root)**.
 |---|---|
 | `symptoms.js` | more symptoms, with care advice shared by type |
 | `hinglish.js` | rewrites Hinglish into simple English |
+| `spell.js` | fixes small typing mistakes and suggests close matches |
 | `decode.js` | reads a typed description: symptoms, medical terms, start time, denied symptoms |
 | `data.js` | symptoms, search words, conditions, warning words |
 | `care.js` | home care, causes and warning signs per symptom |

@@ -65,7 +65,7 @@ const Engine = (() => {
   const outer = ["gum","gums","मसूड़ों","हिरड्यांतून","nose","naak","नाक","nariz","cut","period","periods","पाळी"];
   const inner = ["vomit","vomiting","stool","urine","cough","coughing","उल्टी","उलटी","मल","पेशाब","लघवी"];
   const minorBleed = text => { const w = tokens(text); return has(w, outer) && !has(w, inner); };
-  const bothForms = text => text + " . " + fromHinglish(text);
+  const bothForms = text => text + " . " + fromHinglish(Spell.fix(text));
   const redFlags = raw => { const text = bothForms(raw); return Object.keys(RED_WORDS).filter(k => !(k === "r_blood" && minorBleed(text))).filter(k =>
     RED_WORDS[k].some(p => contains(text, p)) || (k === "r_chest" && painIn(tokens(text)).includes(k))); };
   const crisis = text => CRISIS_WORDS.some(p => contains(bothForms(text), p));

@@ -1,4 +1,4 @@
-const state = { text: "", asked: false, symptoms: [], removed: [], days: -1, cause: "unknown", risk: false };
+const state = { text: "", asked: false, symptoms: [], removed: [], added: [], amount: "", unit: "days", days: -1, cause: "unknown", risk: false };
 let lang = 0;
 const $ = s => document.querySelector(s);
 const tr = k => (T[k] ? T[k][lang] : "");
@@ -34,14 +34,33 @@ const lookUp = words => el("a", { class: "btn ghost", target: "_blank", rel: "no
 const list = (title, items) => items.length ? [el("h4", {}, tr(title)), el("ul", {}, ...items.map(t => el("li", {}, t)))] : [];
 const link = page => page && el("a", { href: "https://medlineplus.gov/" + page, target: "_blank", rel: "noopener" }, tr("readMore"));
 
+// Turns "5 days" or "2 weeks" into the ranges the rules use.
+function daysCode(n, unit) {
+  if (unit === "hours") return n <= 24 ? 0 : n <= 72 ? 1 : n <= 168 ? 2 : 3;
+  if (unit === "weeks") return n <= 1 ? 2 : 3;
+  if (unit === "months") return 3;
+  return n <= 0 ? 0 : n <= 3 ? 1 : n <= 7 ? 2 : 3;
+}
+
+// Close matches the person can tap, so a different wording still leads somewhere.
+function didYouMean() {
+  const lower = fromHinglish(Spell.fix(state.text));
+  const parts = ["shoulder","knee","elbow","wrist","hand","leg","ankle","foot","head","neck","throat","eye","ear","nose","mouth","tooth","chest","stomach","back","skin","hair","nail","urine"].filter(p => lower.includes(p));
+  const found = Spell.guess(state.text, parts).filter(id => !state.symptoms.includes(id));
+  return found.length > 0 && el("article", { class: "result" }, el("h3", {}, tr("meanT")),
+    el("div", { class: "chips" }, ...found.map(id => el("button", { type: "button", class: "chip",
+      onclick: () => { state.added.push(id); state.removed = state.removed.filter(x => x !== id); render(); } }, SYMPTOMS[id].label[lang]))));
+}
+
 function answer() {
   if (!state.asked) return [];
   const alerts = safetyNotices();
   // An emergency replaces everything else.
   if (alerts.some(n => n.classList.contains("urgent"))) return alerts;
   const read = Decode.read(state.text);
-  state.symptoms = read.symptoms.filter(id => !state.removed.includes(id));
-  state.days = read.days;
+  state.symptoms = [...new Set([...read.symptoms, ...state.added])].filter(id => !state.removed.includes(id));
+  // The "how long" box wins over what was read from the text.
+  state.days = state.amount !== "" ? daysCode(+state.amount, state.unit) : read.days;
   const names = ids => ids.map(id => SYMPTOMS[id].label[lang]).join(", ");
   const understood = el("article", { class: "result understood" },
     el("h3", {}, tr("medT")),
@@ -52,7 +71,7 @@ function answer() {
     !state.symptoms.length && !read.extra.length && read.systems.length && el("p", {}, tr("areaT") + ": ", el("b", {}, read.systems.map(s => s[lang]).join(", "))),
     read.extra.length > 0 && el("ul", {}, ...read.extra.map(x => el("li", {}, el("b", {}, x.term),
       " (" + [x.part && x.part[lang], x.label[lang]].filter(Boolean).join(" · ") + ")"))),
-    state.days >= 0 && el("p", {}, tr("s2") + ": " + tr("d" + state.days)),
+    state.days >= 0 && el("p", {}, tr("s2") + ": " + (state.amount !== "" ? state.amount + " " + tr("u_" + state.unit) : tr("d" + state.days))),
     read.denied.length && el("p", {}, tr("deniedT") + ": " + names(read.denied)),
     read.unknown.length && el("p", {}, tr("unknownT") + ": “" + read.unknown.join("”, “") + "”"));
   const extras = read.extra.map(x => el("article", { class: "result" },
@@ -60,14 +79,17 @@ function answer() {
     el("h4", {}, tr("care")), el("p", {}, ADVICE[x.advice][lang]),
     lookUp(x.words)));
   if (!state.symptoms.length) {
-    if (extras.length) return [...alerts, understood, (state.days === 3 || state.risk) && el("div", { class: "notice warn" }, el("p", {}, tr("seeDoc"))), ...extras];
-    return [...alerts, understood,
-      el("article", { class: "result" }, el("h3", {}, tr("noRuleT")), el("p", {}, tr("noRuleD")), lookUp(state.text))];
+    if (extras.length) return [...alerts, understood, (state.days === 3 || state.risk) && el("div", { class: "notice warn" }, el("p", {}, tr("seeDoc"))), ...extras, didYouMean()];
+    return [...alerts, understood, didYouMean(),
+      (state.days === 3 || state.risk) && el("div", { class: "notice warn" }, el("p", {}, tr("seeDoc"))),
+      el("article", { class: "result" }, el("h3", {}, tr("care")), el("p", {}, tr("genCare")),
+        el("h4", {}, tr("when")), el("p", {}, tr("genSee")), el("p", {}, tr("noRuleD")), lookUp(state.text))];
   }
   const conditions = Engine.rank(state);
   return [
     ...alerts,
     understood,
+    read.unknown.length > 0 && didYouMean(),
     (state.days === 3 || state.risk) && el("div", { class: "notice warn" }, el("p", {}, tr("seeDoc"))),
     ...state.symptoms.map(id => {
       const [causes, flags, care, see, page] = INFO[id];
@@ -94,6 +116,7 @@ function submit() {
   state.text = $("#problem").value.trim();
   state.asked = Boolean(state.text);
   state.removed = [];
+  state.added = [];
   render();
   if (state.asked) $("#answer").scrollIntoView({ block: "start" });
 }
@@ -109,6 +132,11 @@ function render() {
     el("p", {}, tr("askH")),
     el("textarea", { id: "problem", rows: "4", maxlength: "1000", placeholder: tr("askPh"), "aria-label": tr("askT"),
       onkeydown: e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } } }),
+    el("fieldset", { class: "howlong" }, el("legend", {}, tr("longT")),
+      el("input", { id: "amount", type: "number", min: "0", max: "999", inputmode: "numeric", value: state.amount, "aria-label": tr("longT"),
+        oninput: e => { state.amount = e.target.value; } }),
+      el("select", { id: "unit", "aria-label": tr("longT"), onchange: e => { state.unit = e.target.value; } },
+        ...["hours", "days", "weeks", "months"].map(u => el("option", { value: u, selected: state.unit === u }, tr("u_" + u))))),
     el("label", { class: "check" }, el("input", { id: "risk", type: "checkbox", checked: state.risk,
       onchange: e => { state.risk = e.target.checked; render(); } }), tr("risk")),
     el("div", { class: "actions" }, el("button", { type: "button", class: "btn", id: "ask", onclick: submit }, tr("askB"))),
