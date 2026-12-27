@@ -1,4 +1,4 @@
-const state = { text: "", asked: false, symptoms: [], removed: [], added: [], amount: "", unit: "days", days: -1, cause: "unknown", risk: false };
+const state = { text: "", asked: false, symptoms: [], removed: [], added: [], taught: "", amount: "", unit: "days", days: -1, cause: "unknown", risk: false };
 let lang = 0;
 const $ = s => document.querySelector(s);
 const tr = k => (T[k] ? T[k][lang] : "");
@@ -52,6 +52,30 @@ function didYouMean() {
       onclick: () => { state.added.push(id); state.removed = state.removed.filter(x => x !== id); render(); } }, SYMPTOMS[id].label[lang]))));
 }
 
+// Ask what a sentence that was not understood meant, and remember the answer.
+function teach(unknown) {
+  if (state.taught) return el("div", { class: "notice warn", role: "status" }, el("p", {}, tr(state.taught)));
+  const phrase = unknown.find(p => Learn.usable(Learn.words(p)));
+  if (!phrase) return null;
+  const last = state.added[state.added.length - 1];
+  const pick = el("select", { id: "meaning", "aria-label": tr("teachT") }, el("option", { value: "" }, tr("choose")),
+    ...Object.keys(SYMPTOMS).sort((a, b) => SYMPTOMS[a].label[lang].localeCompare(SYMPTOMS[b].label[lang]))
+      .map(id => el("option", { value: id, selected: id === last }, SYMPTOMS[id].label[lang])));
+  return el("article", { class: "result teach" },
+    el("h3", {}, tr("teachT")),
+    el("p", {}, "“" + Learn.words(phrase).join(" ") + "”"),
+    pick,
+    el("p", {}, el("small", {}, tr("teachD"))),
+    el("button", { type: "button", class: "btn", id: "teach", onclick: () => {
+      const lesson = pick.value && Learn.remember(phrase, pick.value);
+      if (!lesson) return;
+      state.added.push(lesson.symptom);
+      state.taught = "taughtHere";
+      document.dispatchEvent(new CustomEvent("vitalyn:lesson", { detail: lesson }));
+      render();
+    } }, tr("teachB")));
+}
+
 function answer() {
   if (!state.asked) return [];
   const alerts = safetyNotices();
@@ -79,8 +103,8 @@ function answer() {
     el("h4", {}, tr("care")), el("p", {}, ADVICE[x.advice][lang]),
     lookUp(x.words)));
   if (!state.symptoms.length) {
-    if (extras.length) return [...alerts, understood, (state.days === 3 || state.risk) && el("div", { class: "notice warn" }, el("p", {}, tr("seeDoc"))), ...extras, didYouMean()];
-    return [...alerts, understood, didYouMean(),
+    if (extras.length) return [...alerts, understood, (state.days === 3 || state.risk) && el("div", { class: "notice warn" }, el("p", {}, tr("seeDoc"))), ...extras, didYouMean(), teach(read.unknown)];
+    return [...alerts, understood, didYouMean(), teach(read.unknown),
       (state.days === 3 || state.risk) && el("div", { class: "notice warn" }, el("p", {}, tr("seeDoc"))),
       el("article", { class: "result" }, el("h3", {}, tr("care")), el("p", {}, tr("genCare")),
         el("h4", {}, tr("when")), el("p", {}, tr("genSee")), el("p", {}, tr("noRuleD")), lookUp(state.text))];
@@ -90,6 +114,7 @@ function answer() {
     ...alerts,
     understood,
     read.unknown.length > 0 && didYouMean(),
+    (read.unknown.length > 0 || state.taught) && teach(read.unknown),
     (state.days === 3 || state.risk) && el("div", { class: "notice warn" }, el("p", {}, tr("seeDoc"))),
     ...state.symptoms.map(id => {
       const [causes, flags, care, see, page] = INFO[id];
@@ -117,6 +142,7 @@ function submit() {
   state.asked = Boolean(state.text);
   state.removed = [];
   state.added = [];
+  state.taught = "";
   render();
   if (state.asked) $("#answer").scrollIntoView({ block: "start" });
 }

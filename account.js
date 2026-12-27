@@ -21,6 +21,30 @@ const run = task => () => { message = ""; task().catch(fail); };
 
 const checks = () => fb.collection(fb.db, "users", user.uid, "checks");
 
+// Share a lesson: the public record holds only the words, the symptom and a count.
+async function shareLesson({ words, symptom }) {
+  const key = symptom + "_" + words;
+  const batch = fb.writeBatch(fb.db);
+  batch.set(fb.doc(fb.db, "users", user.uid, "lessons", key), { createdAt: fb.serverTimestamp() });
+  batch.set(fb.doc(fb.db, "lessons", key), { words, symptom, count: fb.increment(1) }, { merge: true });
+  await batch.commit();
+}
+document.addEventListener("vitalyn:lesson", event => {
+  if (!user) return;
+  shareLesson(event.detail).then(() => { state.taught = "taughtAll"; render(); }).catch(console.error);
+});
+
+async function removeLessons() {
+  const found = await fb.getDocs(fb.collection(fb.db, "users", user.uid, "lessons"));
+  for (const d of found.docs) {
+    const batch = fb.writeBatch(fb.db);
+    batch.delete(d.ref);
+    batch.set(fb.doc(fb.db, "lessons", d.id), { count: fb.increment(-1) }, { merge: true });
+    await batch.commit();
+  }
+  Learn.forget();
+}
+
 async function removeAll() {
   const found = await fb.getDocs(checks());
   await Promise.all(found.docs.map(d => fb.deleteDoc(d.ref)));
@@ -85,6 +109,7 @@ function drawAccount() {
         // Firebase only deletes an account after a recent login, so check that before removing data.
         if (Date.now() - Date.parse(user.metadata.lastSignInTime) > 4 * 60 * 1000) throw { code: "auth/requires-recent-login" };
         await removeAll();
+        await removeLessons().catch(console.error);
         await fb.deleteUser(user);
       }), "ghost")));
   savedList(mine).then(list => mine === version && slot.replaceChildren(list)).catch(fail);
@@ -120,6 +145,9 @@ if (config) {
     const [app, auth, store] = await Promise.all(["app", "auth", "firestore"].map(n => import(`${SDK}firebase-${n}.js`)));
     const instance = app.initializeApp(config);
     fb = { ...auth, ...store, auth: auth.getAuth(instance), db: store.getFirestore(instance) };
+    fb.getDocs(fb.query(fb.collection(fb.db, "lessons"), fb.where("count", ">=", 3), fb.limit(500)))
+      .then(found => Learn.setShared(found.docs.map(d => d.data())))
+      .catch(console.error);
     fb.onAuthStateChanged(fb.auth, u => { user = u; status = "ready"; message = ""; draw(); });
   } catch (error) {
     status = "failed";

@@ -114,3 +114,4 @@ header .lang{margin-left:auto}
 .howlong legend{margin-bottom:.4rem;font-weight:600}
 .howlong input,.howlong select{font:inherit;padding:.6rem;border:2px solid var(--line);border-radius:10px}
 .howlong input{width:6rem}
+.teach select{width:100%;font:inherit;padding:.6rem;border:2px solid var(--line);border-radius:10px;margin-bottom:.4rem}
