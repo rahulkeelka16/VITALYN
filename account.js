@@ -59,7 +59,7 @@ async function savedList(mine) {
     list.append(el("article", { class: "result" },
       el("h3", {}, c.createdAt ? c.createdAt.toDate().toLocaleString(LANGS[lang][0]) : ""),
       el("p", {}, c.symptoms.filter(id => SYMPTOMS[id]).map(id => SYMPTOMS[id].label[lang]).join(", ")),
-      el("p", {}, tr("d" + c.days) + " · " + tr("c_" + c.cause)),
+      el("p", {}, [c.days >= 0 && tr("d" + c.days), c.cause !== "unknown" && tr("c_" + c.cause)].filter(Boolean).join(" · ")),
       button("remove", run(async () => { await fb.deleteDoc(d.ref); draw(); }), "ghost")));
   }
   return list;

@@ -15,15 +15,15 @@ const Engine = (() => {
       (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
   }
 
-  function phraseScore(query, phrase) {
+  function phraseScore(query, phrase, strict) {
     const words = tokens(phrase);
     let total = 0;
     for (const w of words) {
       let best = 0;
       for (const q of query) {
         if (q === w) best = 1;
-        else if (q.length >= 3 && w.startsWith(q)) best = Math.max(best, 0.7);
-        else if (w.length >= 5 && near(q, w)) best = Math.max(best, 0.8);
+        else if (!strict && q.length >= 3 && w.startsWith(q)) best = Math.max(best, 0.7);
+        else if (w.length >= 5 && (!strict || q[0] === w[0]) && near(q, w)) best = Math.max(best, 0.8);
         // Long words may have two slips, e.g. "headake".
         else if (w.length >= 8 && q.length >= 6 && q.slice(0, 4) === w.slice(0, 4) && Math.abs(q.length - w.length) <= 1) best = Math.max(best, 0.6);
       }
@@ -46,13 +46,13 @@ const Engine = (() => {
   // Stomach pain described as low down or to one side.
   const lowSide = words => painIn(words).includes("stomachpain") && has(words, LOW_SIDE);
 
-  function search(text) {
+  function search(text, strict) {
     const q = tokens(text);
     if (!q.length) return [];
     const parts = painIn(q);
     if (lowSide(q)) parts.push("lowerbelly");
     return Object.entries(SYMPTOMS)
-      .map(([id, s]) => ({ id, score: Math.max(parts.includes(id) ? (id === "lowerbelly" ? 1.8 : 1.5) : 0, ...[...s.label, ...s.words].map(p => phraseScore(q, p))) }))
+      .map(([id, s]) => ({ id, score: Math.max(parts.includes(id) ? (id === "lowerbelly" ? 1.8 : 1.5) : 0, ...[...s.label, ...s.words].map(p => phraseScore(q, p, strict))) }))
       .filter(r => r.score > 0)
       .sort((a, b) => b.score - a.score)
       .map(r => r.id);

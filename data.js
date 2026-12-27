@@ -4,7 +4,7 @@ const SYMPTOMS = {
  urineburn:{label:["Burning or frequent urination","पेशाब में जलन या बार-बार पेशाब","लघवीला जळजळ किंवा वारंवार लघवी","Ardor al orinar u orinar seguido"],words:["burning urinating", "burning urination", "pain urinating", "pain while peeing", "लघवी करताना जळजळ","burning urine","urine burning","burning when urinating","burning pee","frequent urination","peshab me jalan","लघवी जळजळ","पेशाब जलन","orinar ardor"]},
  constipation:{label:["Constipation","कब्ज़","बद्धकोष्ठता","Estreñimiento"],words:["constipated","hard stool","cant pass stool","kabz","kabj","कब्ज","मलावरोध"]},
  headache:{label:["Headache","सिर दर्द","डोकेदुखी","Dolor de cabeza"],words:["মাথাব্যথা", "தலைவலி", "தலை வலி", "తలనొప్పి", "માથાનો દુખાવો","head pain","head ache","migraine","sir dard","sar dard","dokedukhi","doke dukhi","सिरदर्द","डोके दुखणे","cefalea","me duele la cabeza"]},
- fever:{label:["Fever","बुखार","ताप","Fiebre"],words:["জ্বর", "காய்ச்சல்", "జ్వరం", "તાવ","feverish", "feeling hot", "high temperature","temperature","bukhar","bukhaar","taap","calentura"]},
+ fever:{label:["Fever","बुखार","ताप","Fiebre"],words:["feel hot","hot body","জ্বর", "காய்ச்சல்", "జ్వరం", "તાવ","feverish", "feeling hot", "high temperature","temperature","bukhar","bukhaar","taap","calentura"]},
  cough:{label:["Cough","खाँसी","खोकला","Tos"],words:["কাশি", "இருமல்", "దగ్గు", "ઉધરસ", "ખાંસી","coughing","khansi","khasi","khokla","खांसी"]},
  sorethroat:{label:["Sore throat","गले में खराश","घसा दुखणे","Dolor de garganta"],words:["throat pain","gala kharab","gale me dard","ghasa","गला दर्द"]},
  runnynose:{label:["Runny or blocked nose","बहती या बंद नाक","नाक वाहणे किंवा बंद","Nariz tapada o que gotea"],words:["nose running", "nose blocked", "blocked nose", "runny nose","running nose","stuffy nose","cold","sardi","zukam","jukam","सर्दी","जुकाम","mocos","resfriado"]},
@@ -44,7 +44,7 @@ const LOW_SIDE = ["ओटीपोट*","lower","side","right","left","below","n
 // Warning signs picked up from typed text. They trigger the emergency notice.
 const RED_WORDS = {
  r_chest:["chest pain","chest pressure","seene me dard","सीने में दर्द","छातीत दुख","छातीत वेदना","dolor de pecho","dolor en el pecho"],
- r_breath:["snake bite","snakebite","bitten by a snake","dog bite","bitten by a dog","साँप","साप चाव","कुत्ते ने काटा","कुत्रा चाव","শ্বাস", "மூச்சு", "శ్వాస", "ఊపిరి", "શ્વાસ","breathing","breathless","shortness of breath","cant breathe","saans","साँस","सांस","श्वास","धाप","respirar","falta de aire"],
+ r_breath:["snake bite","snakebite","bitten by a snake","dog bite","bitten by a dog","साँप ने काट","साँप काट","साप चावल","साप चावला","कुत्ते ने काटा","कुत्रा चाव","শ্বাস", "மூச்சு", "శ్వాస", "ఊపిరి", "શ્વાસ","breathing","breathless","shortness of breath","cant breathe","saans","साँस","सांस","श्वास","धाप","respirar","falta de aire"],
  r_stroke:["slurred","face drooping","paralysis","लकवा","अर्धांगवायू","parálisis","cara caída"],
  r_faint:["fainted","fainting","unconscious","seizure","fits","behosh","बेहोश","बेशुद्ध","दौरा","desmayo","convulsion"],
  r_blood:["রক্ত", "இரத்த", "ரத்த", "రక్త", "લોહી","blood","bleeding","khoon","खून","रक्त","sangre","sangrado"]
