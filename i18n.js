@@ -84,6 +84,8 @@ const T = {
  faqQ3:["What happens to my data?","मेरे डेटा का क्या होता है?","माझ्या डेटाचे काय होते?","¿Qué pasa con mis datos?"],
  faqA3:["Your answers stay on your device unless you log in and choose to save them. Saved checks are stored with Google Firebase, and you can delete them at any time.","आपके जवाब आपके डिवाइस पर ही रहते हैं, जब तक आप लॉग इन करके उन्हें सहेजना न चुनें। सहेजी गई जाँचें Google Firebase में रखी जाती हैं और आप उन्हें कभी भी हटा सकते हैं।","तुम्ही लॉग इन करून जतन करणे निवडत नाही तोपर्यंत तुमची उत्तरे तुमच्या डिव्हाइसवरच राहतात. जतन केलेल्या तपासण्या Google Firebase मध्ये ठेवल्या जातात आणि तुम्ही त्या कधीही हटवू शकता.","Tus respuestas se quedan en tu dispositivo salvo que inicies sesión y decidas guardarlas. Se guardan en Google Firebase y puedes borrarlas cuando quieras."],
  version:["Version 1.0 (prototype)","संस्करण 1.0 (प्रोटोटाइप)","आवृत्ती 1.0 (प्रोटोटाइप)","Versión 1.0 (prototipo)"],
+ enqT:["Enquiries","पूछताछ","चौकशी","Consultas"],
+ enqD:["Questions about VITALYN? Email us.","VITALYN के बारे में सवाल हैं? हमें ईमेल करें।","VITALYN बद्दल प्रश्न आहेत? आम्हाला ईमेल करा.","¿Preguntas sobre VITALYN? Escríbenos."],
  navCheck:["Check symptoms","लक्षण जाँचें","लक्षणे तपासा","Revisar síntomas"],
  language:["Language","भाषा","भाषा","Idioma"],
  heroTitle:["Your Digital Healthcare Companion.","आपका डिजिटल स्वास्थ्य साथी।","तुमचा डिजिटल आरोग्य सोबती.","Tu compañero digital de salud."],
