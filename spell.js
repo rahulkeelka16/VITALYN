@@ -8,7 +8,7 @@ const Spell = (() => {
     "very too also just only some any all more most much many lot little bit since days day week weeks month months year years today yesterday night morning evening time hour hours ago last past first " +
     "feel feels feeling felt get gets getting got make makes made take takes go goes going went come coming came walk walking work working play playing eat eating food drink drinking water sleep sleeping wake " +
     "light right left side top down up out over under again still even after before while during because like about into than then them one two three four five six seven bad good new old hard soft hot cold " +
-    "bothers bother problem issue suffering please help doctor home school office child baby mother father friend mera meri mere mujhe hai hain raha rahi rahe rha rhi rhe hota hoti bahut thoda se me mein ko ka ki ke par aur bhi kya nahi " +
+    "something strange thing things weird anything nothing someone keep keeps bothers bother problem issue suffering please help doctor home school office child baby mother father friend mera meri mere mujhe hai hain raha rahi rahe rha rhi rhe hota hoti bahut thoda se me mein ko ka ki ke par aur bhi kya nahi " +
     "desde hace tengo duele dolor cabeza fiebre").split(" "));
   const key = w => w.replace(/ee/g, "i").replace(/oo/g, "u").replace(/ph/g, "f").replace(/(.)\1+/g, "$1")
     .replace(/([bcdgjkpt])h/g, "$1").replace(/w/g, "v").replace(/z/g, "j");
