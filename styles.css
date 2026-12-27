@@ -81,3 +81,19 @@ header .lang{margin-left:auto}
 .field{display:block;margin:.8rem 0;font-weight:600}
 .field input{display:block;width:100%;font:inherit;padding:.7rem;border:2px solid var(--line);border-radius:10px}
 #account .actions{justify-content:flex-start;flex-wrap:wrap}
+.home-row{flex:1;display:flex;background:var(--navy)}
+.home-row .hero{flex:1;min-width:0}
+.ad{width:180px;flex:none;align-self:center;margin:1rem;padding:1rem;text-align:center;background:#fff;color:var(--ink);border:1px dashed #8aa;border-radius:12px;font-size:.95rem}
+.ad small{display:block;font-size:.75rem;color:#566}
+.ad-icon{display:block;font-size:2rem;color:var(--teal)}
+.about-hero{text-align:center;background:radial-gradient(circle at 80% 10%,rgba(0,166,160,.45),transparent 50%),linear-gradient(135deg,#06182a,#0a2c45)}
+.mission{color:var(--mint);font-size:1.3rem;font-weight:700}
+.about-band h2{text-align:center}
+.about-band .quote{text-align:center}
+.about-band.alt{background:#e3f5f5}
+.about-band article,.about-band li{border-top:4px solid var(--teal)}
+.two{grid-template-columns:1fr 1fr}
+.flow{counter-reset:f}
+.flow li{counter-increment:f;font-weight:600;text-align:center}
+.flow li::before{content:counter(f);display:block;color:var(--teal);font-size:1.8rem}
+@media (max-width:900px){.home-row{flex-direction:column}.ad{width:auto;align-self:stretch}.two{grid-template-columns:1fr}}
