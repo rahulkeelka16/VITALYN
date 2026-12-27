@@ -49,11 +49,18 @@ function answer() {
       el("b", {}, MEDICAL[id]), " (" + SYMPTOMS[id].label[lang] + ") ",
       el("button", { type: "button", class: "drop", "aria-label": tr("remove") + ": " + SYMPTOMS[id].label[lang],
         onclick: () => { state.removed.push(id); render(); } }, "✕")))),
-    !state.symptoms.length && read.systems.length && el("p", {}, tr("areaT") + ": ", el("b", {}, read.systems.map(s => s[lang]).join(", "))),
+    !state.symptoms.length && !read.extra.length && read.systems.length && el("p", {}, tr("areaT") + ": ", el("b", {}, read.systems.map(s => s[lang]).join(", "))),
+    read.extra.length > 0 && el("ul", {}, ...read.extra.map(x => el("li", {}, el("b", {}, x.term),
+      " (" + [x.part && x.part[lang], x.label[lang]].filter(Boolean).join(" · ") + ")"))),
     state.days >= 0 && el("p", {}, tr("s2") + ": " + tr("d" + state.days)),
     read.denied.length && el("p", {}, tr("deniedT") + ": " + names(read.denied)),
     read.unknown.length && el("p", {}, tr("unknownT") + ": “" + read.unknown.join("”, “") + "”"));
+  const extras = read.extra.map(x => el("article", { class: "result" },
+    el("h3", {}, [x.part && x.part[lang], x.label[lang]].filter(Boolean).join(": ")),
+    el("h4", {}, tr("care")), el("p", {}, ADVICE[x.advice][lang]),
+    lookUp(x.words)));
   if (!state.symptoms.length) {
+    if (extras.length) return [...alerts, understood, (state.days === 3 || state.risk) && el("div", { class: "notice warn" }, el("p", {}, tr("seeDoc"))), ...extras];
     return [...alerts, understood,
       el("article", { class: "result" }, el("h3", {}, tr("noRuleT")), el("p", {}, tr("noRuleD")), lookUp(state.text))];
   }
@@ -72,6 +79,7 @@ function answer() {
         ...list("s3", causes.filter(c => c !== "unknown").map(c => tr("c_" + c))),
         link(page));
     }),
+    ...extras,
     ...conditions.map(r => el("article", { class: "result" },
       el("h3", {}, tr("relatedT") + ": " + r.condition.name[lang]),
       el("p", {}, r.condition.care[lang]),
