@@ -44,7 +44,7 @@ const LOW_SIDE = ["ओटीपोट*","lower","side","right","left","below","n
 // Warning signs picked up from typed text. They trigger the emergency notice.
 const RED_WORDS = {
  r_chest:["chest pain","chest pressure","seene me dard","सीने में दर्द","छातीत दुख","छातीत वेदना","dolor de pecho","dolor en el pecho"],
- r_breath:["শ্বাস", "மூச்சு", "శ్వాస", "ఊపిరి", "શ્વાસ","breathing","breathless","shortness of breath","cant breathe","saans","साँस","सांस","श्वास","धाप","respirar","falta de aire"],
+ r_breath:["snake bite","snakebite","bitten by a snake","dog bite","bitten by a dog","साँप","साप चाव","कुत्ते ने काटा","कुत्रा चाव","শ্বাস", "மூச்சு", "శ్వాస", "ఊపిరి", "શ્વાસ","breathing","breathless","shortness of breath","cant breathe","saans","साँस","सांस","श्वास","धाप","respirar","falta de aire"],
  r_stroke:["slurred","face drooping","paralysis","लकवा","अर्धांगवायू","parálisis","cara caída"],
  r_faint:["fainted","fainting","unconscious","seizure","fits","behosh","बेहोश","बेशुद्ध","दौरा","desmayo","convulsion"],
  r_blood:["রক্ত", "இரத்த", "ரத்த", "రక్త", "લોહી","blood","bleeding","khoon","खून","रक्त","sangre","sangrado"]

@@ -1,3 +1,5 @@
+// Shown as buttons; every other symptom is found by typing.
+const COMMON = ["fever","cough","runnynose","sorethroat","headache","stomachpain","nausea","diarrhoea","heartburn","bodyache","tired","backpain"];
 const state = { step: 0, symptoms: [], query: "", days: null, cause: null, flags: [], risk: false };
 let lang = 0;
 const $ = s => document.querySelector(s);
@@ -69,11 +71,20 @@ const views = [
     el("h2", { tabindex: "-1" }, tr("q1")),
     el("p", {}, tr("q1h")),
     el("input", { id: "search", type: "search", autocomplete: "off", value: state.query, placeholder: tr("searchPh"), "aria-label": tr("q1"),
-      oninput: e => { state.query = e.target.value; suggestions(); updateNext(); } }),
+      oninput: e => { state.query = e.target.value; suggestions(); updateNext(); },
+      // Enter adds the best match.
+      onkeydown: e => {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        const id = Engine.search(state.query).find(i => !state.symptoms.includes(i));
+        if (!id) return;
+        state.symptoms.push(id); render(); $("#search").focus();
+      } }),
     el("div", { id: "alerts" }),
     el("div", { id: "suggest", class: "chips", "aria-live": "polite" }),
-    el("div", { class: "chips" }, ...Object.entries(SYMPTOMS).map(([id, s]) =>
-      chip(s.label[lang], state.symptoms.includes(id), () => { toggle(state.symptoms, id); refresh(); }, "s-" + id))),
+    el("p", {}, el("b", {}, tr("commonT"))),
+    el("div", { class: "chips" }, ...[...COMMON, ...state.symptoms.filter(id => !COMMON.includes(id))].map(id =>
+      chip(SYMPTOMS[id].label[lang], state.symptoms.includes(id), () => { toggle(state.symptoms, id); refresh(); }, "s-" + id))),
     el("p", { class: "selected" }, el("b", {}, tr("selected") + ": "),
       state.symptoms.map(id => SYMPTOMS[id].label[lang]).join(", ") || tr("none"))
   ],
