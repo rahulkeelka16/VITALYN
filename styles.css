@@ -115,3 +115,5 @@ header .lang{margin-left:auto}
 .howlong input,.howlong select{font:inherit;padding:.6rem;border:2px solid var(--line);border-radius:10px}
 .howlong input{width:6rem}
 .teach select{width:100%;font:inherit;padding:.6rem;border:2px solid var(--line);border-radius:10px;margin-bottom:.4rem}
+.ad.inline{width:auto;max-width:320px;margin:1rem auto;align-self:center;box-sizing:border-box}
+@media (max-width:900px){.home-row .ad{margin:.6rem 1rem}.home-row .ad:first-child{order:2}.home-row .hero{order:1}.home-row .ad:last-child{order:3}}
