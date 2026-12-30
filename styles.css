@@ -16,7 +16,6 @@ nav a{color:#fff;text-decoration:none}
 nav a:hover{text-decoration:underline}
 .lang{display:flex;gap:.5rem;align-items:center}
 select{font:inherit;padding:.4rem .6rem;border-radius:8px}
-.proto{margin:0;padding:.5rem 1rem;background:#fff1c2;color:#4d3800;text-align:center;font-size:.95rem}
 section,footer{padding:3rem max(1rem,calc((100% - 1100px)/2))}
 .dark{background:var(--navy);color:#fff}
 .hero{display:grid;gap:2.5rem;grid-template-columns:1.4fr 1fr;align-items:center}
@@ -113,7 +112,6 @@ header .lang{margin-left:auto}
 .howlong legend{margin-bottom:.4rem;font-weight:600}
 .howlong input,.howlong select{font:inherit;padding:.6rem;border:2px solid var(--line);border-radius:10px}
 .howlong input{width:6rem}
-.teach select{width:100%;font:inherit;padding:.6rem;border:2px solid var(--line);border-radius:10px;margin-bottom:.4rem}
 @media (max-width:900px){.home-row .ad{margin:.6rem 1rem}.home-row .ad:first-child{order:2}.home-row .hero{order:1}.home-row .ad:last-child{order:3}}
 .ad b{display:block;font-size:1.15rem;margin:.4rem 0}
 .ad-link{display:block;margin:.6rem 0;padding:.5rem;border:2px solid var(--teal);border-radius:8px;color:#06716d;font-weight:700;text-decoration:none}

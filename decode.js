@@ -139,13 +139,6 @@ const Decode = (() => {
         problem ? extra.push(problem) : unknown.push(piece.trim());
       }
     }
-    // Words people have taught the site.
-    for (const lesson of Learn.find(text)) {
-      found.add(lesson.symptom);
-      const taught = lesson.words.split(" ");
-      for (const list of [unknown]) for (let i = list.length - 1; i >= 0; i--)
-        if (taught.some(w => list[i].includes(w))) list.splice(i, 1);
-    }
     found.forEach(id => denied.delete(id));
     const lower = english;
     return { symptoms: [...found], denied: [...denied], unknown, extra, days: duration(text), systems: SYSTEMS.filter(([, re]) => re.test(lower)).map(([name]) => name) };

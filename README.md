@@ -16,7 +16,6 @@ Repository **Settings → Pages → Deploy from a branch → main / (root)**.
 | `symptoms.js` | more symptoms, with care advice shared by type |
 | `hinglish.js` | rewrites Hinglish into simple English |
 | `spell.js` | fixes small typing mistakes and suggests close matches |
-| `learn.js` | remembers what people say their words meant (shared after 3 people agree) |
 | `decode.js` | reads a typed description: symptoms, medical terms, start time, denied symptoms |
 | `data.js` | symptoms, search words, conditions, warning words |
 | `care.js` | home care, causes and warning signs per symptom |
@@ -27,8 +26,8 @@ Repository **Settings → Pages → Deploy from a branch → main / (root)**.
 | `about.html` | pillars and team |
 | `app.js`, `styles.css` | behaviour and design |
 
-## How ranking works
-The person describes the problem in their own words. Fixed rules turn it into medical terms and show care advice; anything not covered is shown as not understood, with a MedlinePlus search link. No AI is used. Emergency warning words replace the answer with an emergency notice.
+## How it works
+The person picks from common symptom buttons or types to find others, then answers how long, possible cause and warning signs. Fixed rules show care advice and a criteria match. No AI is used. Emergency warnings replace the result with an emergency notice.
 
 ## Sources
 Some conditions were checked against MedlinePlus (US National Library of Medicine), and results link to it. The text is our own summary and has not been reviewed by a doctor. Symptom words for Bengali, Tamil, Telugu and Gujarati are basic and untested by native speakers.

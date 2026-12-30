@@ -13,39 +13,5 @@ service cloud.firestore {
         && request.resource.data.cause.size() <= 20
         && request.resource.data.createdAt == request.time;
     }
-
-    // Shared learning. A lesson holds only words, a symptom and how many people agreed.
-    // Each person counts once: the count moves only together with their own private vote.
-    match /users/{uid}/lessons/{key} {
-      allow read: if request.auth != null && request.auth.uid == uid;
-      allow create: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['createdAt'])
-        && getAfter(/databases/$(database)/documents/lessons/$(key)).data.count
-           == (exists(/databases/$(database)/documents/lessons/$(key))
-               ? get(/databases/$(database)/documents/lessons/$(key)).data.count + 1 : 1);
-      allow delete: if request.auth != null && request.auth.uid == uid
-        && getAfter(/databases/$(database)/documents/lessons/$(key)).data.count
-           == get(/databases/$(database)/documents/lessons/$(key)).data.count - 1;
-    }
-    match /lessons/{key} {
-      // Used by the website only once three different people agree.
-      allow read: if resource.data.count >= 3;
-      allow create: if request.auth != null
-        && request.resource.data.keys().hasOnly(['words', 'symptom', 'count'])
-        && request.resource.data.words is string && request.resource.data.words.size() <= 60
-        && request.resource.data.symptom is string && request.resource.data.symptom.size() <= 20
-        && key == request.resource.data.symptom + '_' + request.resource.data.words
-        && request.resource.data.count == 1
-        && !exists(/databases/$(database)/documents/users/$(request.auth.uid)/lessons/$(key))
-        && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)/lessons/$(key));
-      allow update: if request.auth != null
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count'])
-        && ((request.resource.data.count == resource.data.count + 1
-             && !exists(/databases/$(database)/documents/users/$(request.auth.uid)/lessons/$(key))
-             && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)/lessons/$(key)))
-          || (request.resource.data.count == resource.data.count - 1
-             && exists(/databases/$(database)/documents/users/$(request.auth.uid)/lessons/$(key))
-             && !existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)/lessons/$(key))));
-    }
   }
 }
